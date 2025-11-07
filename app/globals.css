@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate text-white font-body antialiased;
+}
+
+a {
+  @apply text-accent underline-offset-4 transition-colors duration-150 hover:text-primary;
+}
+
+section {
+  @apply py-12 md:py-16 lg:py-24;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(108, 92, 231, 0.8), rgba(0, 206, 201, 0.8));
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) padding-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.card {
+  @apply gradient-border relative overflow-hidden rounded-3xl bg-dark/70 p-6 shadow-2xl shadow-black/40 backdrop-blur;
+}
+
+.badge {
+  @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1 text-sm uppercase tracking-wide;
+}
+
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.section-heading {
+  @apply text-3xl font-display font-semibold text-white md:text-4xl;
+}
+
+.section-subheading {
+  @apply mt-4 max-w-3xl text-lg text-white/70;
+}
+
+.stat-card {
+  @apply card flex flex-col gap-4;
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.25rem;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(108, 92, 231, 0.2), rgba(0, 206, 201, 0.6));
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(120deg, #6C5CE7, #00CEC9);
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+}
+
+.glass-panel {
+  @apply rounded-3xl border border-white/10 bg-white/5 p-6 shadow-lg shadow-black/40 backdrop-blur;
+}
+
+.metric {
+  @apply text-sm uppercase tracking-wide text-white/60;
+}
+
+.metric-value {
+  @apply text-2xl font-semibold text-white;
+}
+
+.chart-card {
+  @apply card flex flex-col gap-6;
+}
